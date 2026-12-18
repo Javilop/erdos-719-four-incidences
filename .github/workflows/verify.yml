@@ -1,0 +1,40 @@
+name: Check the mixed multiplicity bound
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  exchanges:
+    name: Exchanges and scheduling
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record revision and check files
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS | tee results/hashes.txt
+          python3 --version | tee results/python.txt
+          g++ --version | tee results/compiler.txt
+      - name: Local shape and schedule tests with negative controls
+        env:
+          CXX: g++
+        run: |
+          set -euo pipefail
+          python3 -B checks/verify.py | tee results/exchanges.txt
+          {
+            echo "### Supplementary local tests"
+            echo '~~~text'
+            cat results/exchanges.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: local-tests
+          path: results
+          if-no-files-found: error

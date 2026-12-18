@@ -1,0 +1,11 @@
+marked 3 4 16
+marked 4 4 0
+lateral 181 3608 163 1196427 48
+cycle 1056 17808 0 4463472 906
+anchor 41 444 0 43942 124
+records 281
+lateral 108
+grouped 11664
+slot_pairs 264
+switches 51363
+examples 6

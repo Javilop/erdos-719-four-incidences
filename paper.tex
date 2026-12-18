@@ -1,0 +1,881 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=31mm,right=31mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Four incidences on lightly marked rows},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-four-incidences}{\texttt{github.com/Javilop/erdos-719-four-incidences}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Four incidences on lightly marked rows\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove a mixed multiplicity bound for covering four-sets by
+triples. The test uses a single maximum packing. At its members
+with at most one face supporting a private replacement we allow
+four occurrences per face. At the other members we allow three.
+Faces outside the packing are unrestricted. The resulting bound
+is three times the packing number, with no restriction on the
+size of the packing. This gives a partial result on the
+decomposition problem of Erdős and Sauer.
+
+\sect{1}{The test}
+In a finite family $\F$ of distinct four-sets a \emph{face} is
+a triple. Two sets \emph{touch} if they share a face, and
+\emph{avoid} each other otherwise. A packing consists of mutually
+avoiding members. Write $\nu$ for its largest size and $\tau$ for
+the fewest faces covering $\F$ by inclusion.
+
+Call the members of a fixed maximum packing $\M$ its \emph{rows}.
+A private replacement of $U$ is a member outside $\M$ touching
+just $U$ among the rows. Mark the face it shares with $U$.
+Let $d(U)$ be the number of distinct marks at $U$, and let $m(f)$
+count all members of $\F$ containing $f$.
+
+\heading{Theorem 1}
+If some maximum packing satisfies, at every row $U$ and
+every face $f$ of that row,
+\[
+ m(f)\le\begin{cases}
+ 4 & d(U)\le1,\\
+ 3 & d(U)\ge2,
+ \end{cases}
+ \qquad\text{then}\qquad \tau\le 3\nu .
+\]
+This is the factor in the rank-four case of Aharoni and
+Zerbib~\cite[Conjecture 1.10]{az}. The five four-subsets of
+a five-set have $\nu=1$ and $\tau=3$. The theorem concerns the
+displayed mixed range. In particular it does not assert the
+uniform multiplicity-four bound.
+
+\newsec{2}{Where the fourth incidence matters}
+Yu~\cite{yu} used omissions and paired repairs in a packing
+cover. Davis and contributors~\cite{dc} proved the
+multiplicity-three result, including the three-cover argument
+for four-sets. We use their marked faces, simultaneous exchanges,
+records and three colors. We give the details to specify exactly
+which parts still work when a face can have a fourth occurrence.
+
+In a graph of omission constraints, a fourth occurrence can make
+the degree three even before auxiliary edges are added. Now genuine
+components $\Kf$ can survive every choice of edges. For instance
+fix a pair $B$ and eight other points $i,j_i$ for $1\le i\le4$.
+Use the four rows $B+i+j_i$ and all six sets $B+i+h$ for $i<h$.
+Here and below $+$ adjoins points and $-$ removes them.
+A packing amounts to a matching on the eight points. The four
+rows form the unique maximum packing. All four faces $B+i$ have
+multiplicity four. The constraints on them form a $\Kf$.
+
+\heading{Plan}
+Each surviving $\Kf$ costs one extra omission across three
+covers. We pay for two at a time when their supporting four-sets
+touch. For the others we seek distinct unmarked rows, each
+worth one omission. Sometimes a row is needed twice. The key
+is that several of these demands come with explicit ways to
+replace the row. If two replacements can be made together the
+packing grows. When they cannot, the obstruction itself can
+supply a face paying for the missing omission.
+
+Sections 3--5 construct the graph. Sections 6--7 handle contacts
+between complete components and describe the remaining ones.
+Sections 8--14 prove the exchange statements. Sections 15--19
+assign the omissions and count them. Section 20 applies the result
+to Erdős Problem 719.
+
+\heading{Reproducibility}
+The proof below is self-contained apart from standard graph
+theorems. The source, local configuration tests and verification
+instructions are at \repo. The tests are supplementary.
+
+\newsec{3}{Private replacements and simultaneous choices}
+Write $m=|\M|$. Each member outside $\M$ touches at least one
+row. The private replacements of a row touch pairwise, since two
+avoiding ones could replace that row. Thus if $d(U)\ge2$ they
+all have the form $U-a+v$ with the same $v$ and exactly one
+replacement for each marked face $U-a$. Indeed, two different
+omissions require the same added point, and one can compare
+any further replacement with one of those two.
+
+Call rows with zero or one marked face $E$ and $S$ respectively.
+A row with four marked faces and its four replacements form the
+whole family of four-subsets of a five-set.
+
+\heading{Simultaneous choice}
+A nonprivate member $T$ outside $\M$ cannot have all its
+contacts on marked faces of rows with at least three marks.
+Here is the exchange from~\cite{dc} in this case.
+Write its contacted rows as $U_i=T-x_i+y_i$. The $x_i$ are
+distinct and so are the $y_i$, by packing. At each row the
+private replacement using its contact face is different from $T$.
+The common tip $v_i$ is therefore outside $T$. Choose between
+two other private replacements
+\[
+             T-\{x_i,c_i\}+\{y_i,v_i\}.
+\]
+Each avoids $T$. When $v_i=y_j$, privacy forbids $c_i=x_j$.
+
+Two choices can touch if their exterior pairs coincide, in
+which case $v_i=y_j$, $v_j=y_i$ and a clash requires $c_i=c_j$.
+Otherwise a clash needs one exterior and both interior points
+in common, hence $v_i=v_j$, $c_i=x_j$ and $c_j=x_i$.
+The mixed exterior coincidences are excluded by privacy.
+
+For a reciprocal pair of tips choose distinct omissions first.
+At most two rows remain. A fixed choice interferes with at most
+one other choice in its equal-tip group. If both remaining rows
+have the same tip, together they lose at most one option and
+can avoid a mutual clash. If their tips differ, each loses at
+most one option, and a second reciprocal pair, if present, has
+no interference from the first.
+
+\newsec{4}{Variables and records}
+To finish the preceding exchange when there is no reciprocal
+pair, choose independently and uniformly from each two options.
+Each option can clash with at most one other. With at most
+four rows there are at most four forbidden pairs, each occurring
+with probability $1/4$. In the equality case the row pairs
+form a four-cycle because each row has two different partners. Two
+disjoint clashes can therefore occur together, so the union
+has probability strictly less than one. An avoiding choice
+together with $T$ enlarges the packing, a contradiction.
+
+\heading{Variables}
+Start three covers with all $4m$ faces of the rows. Colors
+$1,2,3$ indicate covers in which to omit faces. Introduce a
+variable for each unmarked face. Also use the following rules.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item At an $S$ row keep its mark in all three covers. If it has
+just one private replacement, give the mark a variable as well.
+Such a variable is used for omission only when explicitly released.
+\item At a row with two marks give the pair of marks a single
+variable. When omitted together, replace them by the common
+face of their two private replacements. This saves one face.
+\item At a row with three or four marks give the marks no
+variables. Their paired omissions will be scheduled separately.
+\end{itemize}
+
+\heading{Contacts}
+For each nonprivate member outside $\M$ ignore it if already
+hit by a mark with several private replacements. Otherwise
+select two contacts with at least one variable, possible by
+Section 3. If both have variables, join the variables by an
+edge. Otherwise record the first variable at the marked face
+of the second contact. Such a face receives at most one
+record since its row and its private replacement already use two
+of the three occurrences. Each record costs the first variable
+one use. An ordinary edge costs one use at each end.
+
+\newsec{5}{A graph of maximum degree three}
+At a row $V$ with four marks, pair four records into two pairs
+of unequal variables, or among three records pair two unequal
+ones. Join the variables in each pair by an edge. Fewer records
+create no edge. No variable occurs three times at $V$. A double
+variable has just two uses in total. For a single face, two
+rows permitting a common contact intersect in exactly a pair.
+For a fixed face of one there are then at most two contacts
+with the other, obtained by adding either of its two remaining
+points.
+
+Add one edge within each group of three variables at a row
+with two marks, to prevent omitting its whole row.
+Take the resulting simple graph $\J$, minimizing the number
+of components $\Kf$ over all the choices including those in
+Section 4. A variable of an unmarked face at an $E$ or $S$ row
+has at most three uses. A variable on an $S$ mark has at most
+two. Each variable at any other row has at most two before
+the possible group edge. Thus $\Delta(\J)\le3$. At a vertex
+of a complete component $\Kf$ all its capacity is used.
+There is no duplicate edge, unused possible contact, or unpaired
+record at that vertex.
+
+\heading{Changing an edge}
+There is no group edge in a $\Kf$. The third group variable
+has degree at most two. Moving one endpoint to it destroys
+this $\Kf$ and creates none, since the two unchanged neighbors
+of the retained endpoint still have their three neighbors inside
+the old component. In particular every vertex of a $\Kf$ is a
+single unmarked face at an $E$ or $S$ row.
+
+An edge from three records cannot occur there either. A repeated
+variable would have an unpaired use, and with three distinct
+variables we could move one endpoint as above. With four
+distinct records, change the pairing. If both edges were inside,
+the new edges duplicate existing edges. If the second was outside,
+the two new edges to the outside cannot create a $\Kf$, by the
+same two unchanged neighbors. Two repeated pairs would give
+a duplicate edge.
+
+\newsec{6}{The two kinds of complete components}
+The remaining record pattern is $\alpha,\alpha,\beta,\gamma$
+at a four-marked row $V$, with edges $\alpha\beta,\alpha\gamma$.
+If either is in a $\Kf$, both are. The rows of $\alpha$ and
+$\beta$ are distinct. The two contacts for $\alpha$ already use
+the only two faces of $V$ containing the pair common to $V$
+and the row of $\alpha$. The same holds for $\gamma$.
+Thus every $\Kf$ involves four distinct rows.
+
+Call a $\Kf$ with such a pattern \emph{auxiliary}. Fix one
+such pattern there. Its two contacts recorded as $\alpha$ at
+$V$ will be its \emph{connectors}. In an \emph{ordinary}
+$\Kf$ the six members giving its six edges will be its connectors.
+
+\heading{Exactly two contacts}
+Each of these connectors touches exactly its two specified
+rows. Otherwise keep one endpoint (the $\alpha$ contact in the
+auxiliary case) and redirect the other contact to a third row.
+A third variable is outside the component, since its possible
+use here had not been made. If the new contact takes a record,
+retain its earlier record pair, if any. At most one new edge
+is needed, to an unpaired variable outside the component.
+Indeed the new recipient had at most three records. With three
+the remaining record is distinct from the retained endpoint
+by saturation. With two one can pair the newcomer with either
+old record, again by saturation.
+
+For an ordinary component this change destroys the component
+without making another, by Section 5. For an auxiliary one,
+the three records left at $V$ can pair $\beta,\gamma$, already
+adjacent in the component independently of these records.
+Thus $\alpha$ loses two edges and gains at most one, also
+impossible.
+
+\heading{Pairing components}
+Take a maximal matching of complete components, with adjacency
+meaning that two connectors, one from each, touch. Fix one such
+contact per matched pair. Call the unmatched complete components
+\emph{live}. Connectors from distinct live components avoid
+one another.
+
+\newsec{7}{Ordinary components}
+The four faces of an ordinary component have the form $B+i$
+for a pair $B$ and four distinct indices $i$. Indeed the faces
+meet pairwise in two points, so they share a pair or lie in a
+four-set (compare the first two faces with a third).
+The latter case would give the same connector on different
+edges. Write the rows and connectors as
+\[
+             M_i=B+i+j_i,\qquad C_{ih}=B+i+h .
+\]
+The eight points $i,j_i$ are distinct and outside $B$.
+
+At any $S$ position, choose a private replacement. It cannot
+omit $j_i$ since the variable is unmarked. Call it lateral if
+it omits $i$, interior if it omits an element of $B$. The tip is the new point. The tip
+of a lateral replacement lies outside all four rows, by privacy.
+
+For two $S$ positions $i,h$ their replacements must touch each
+other or one must touch $C_{ih}$. Otherwise the three replace
+two rows. Two lateral replacements therefore have the same
+tip. An interior one facing a lateral one at $h$ must have tip
+$h$. Two interiors require at least one tip among the two
+points of the opposite row outside $B$. Each interior can
+point this way at just one row.
+
+\heading{Three or four marked positions}
+With at least three $S$ positions there are just two forms.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item All are lateral with a common tip $x$. Their replacements
+are $B+x+j_i$ and have common face $R=B+x$.
+\item There are three, all interior. The three pairs require
+a directed three-cycle. Each arrow must reach the index of
+the next row, since an arrow to its complement cannot suffice
+without the reverse arrow. The replacements are
+$c_i+i+j_i+i^+$ with $c_i\in B$ and $i\mapsto i^+$ cyclic.
+\end{itemize}
+Indeed two laterals exclude an interior, and two interiors
+pointing to the same lateral cannot handle their own pair.
+Each replacement is unique since holding the others fixed forces its tip.
+
+\newsec{8}{Freeing an unmarked row}
+An ordinary live component with exactly three $S$ positions
+has one $E$ row $U$. Write its face in that component as
+$D=B+e$, so $U=D+d$. Write $I$ for the three other indices.
+For $i\in I$ abbreviate $C_{ei}$ to $C_i$, and call the private
+replacement of $M_i$ by the name $P_i$. Each pair
+\[
+                     C_i=D+i,\qquad P_i
+\]
+gives an exchange for $U$. Its members avoid each other and
+can be inserted on removing just $U,M_i$.
+
+\heading{Disjoint supporting rows}
+An $S$ row $W$ cannot be in two live ordinary components with
+at least three $S$ positions each. Write its private replacement
+as $W-a+v$. In a component where $W$ is interior the connector
+of $W$ with the row indexed by $v$ adds $v$ to the corresponding
+face of $W$. Two such connectors in different components touch,
+which is excluded by liveness.
+
+In two lateral components their central pairs $B,B'$ would be
+distinct pairs in $W-a$, meeting in one point. No other row is
+common since it would contain $W-a$. Choose another $S$ index
+$h$ in the first component and $l$ in the second with
+$j_h\ne j'_l$, possible with two choices. The two connectors
+from $W$ avoid each other. The two replacements $B+j_h+v$,
+$B'+j'_l+v$ avoid each other and both connectors. Here both
+external points of each of the chosen rows are outside $W$,
+and $v$ occurs in neither connector. This gives four for three.
+
+If the first component is lateral and the second interior,
+the second central pair is $\{a,c\}$ with $c\in W-a$. Its row
+indexed by $v$ is $\{a,c,v,j\}$ with replacement
+$\{w,v,j,l\}$, $w\in\{a,c\}$, for its next index $l$.
+Choose another $S$ index $h$ on the lateral side with
+$j_h\ne l$. If $c\in B$, privacy also excludes $j_h=j$.
+
+\newsec{9}{A second exchange at the same row}
+To finish the mixed case of Section 8, the two replacements
+avoid each other. When $c\in B$, $j_h$ equals neither $j$ nor
+$l$. Otherwise $\{a,c\}$ misses $B$ and their intersection lies
+in $\{v,j_h\}$. The interior replacement has only one point of $W$.
+The connector adding $v$ to a face of $W$ has just one point
+of $B$ since it omits a point of $B$.
+Thus both replacements avoid both connectors. The rows
+other than $W$ are distinct since only one contains $v$.
+Again four replace three.
+
+Return to $U$ and the three pairs in Section 8. Suppose a
+connector $Z$ of another live ordinary component joins $U$
+to a row $W$. It adds a point $s$ to a different face of $U$.
+We have $s\notin I$ since $Z$ avoids the $C_i$. Suppose $W$
+has a private replacement $H$ avoiding $Z$. If $W=M_i$ then
+$H=P_i$ and $C_i,Z,H$ replace two rows. So $W$ is exterior
+to the four rows of our component.
+
+\heading{Claim}
+The component at $U$ is lateral and either $Z$ or $H$
+contains $R$.
+
+Unless $Z$ already contains $R$, it avoids all $P_i$.
+In the cyclic case these have only one point of $U$.
+In the lateral case contact requires $B$ and either $x$ or
+$j_i$, the latter touching $M_i$. This observation also
+applies for any exterior $W$ without choosing $H$.
+
+Now $H$ must touch at least one member of each pair $C_i,P_i$,
+or two exchanges give four for three. To touch $C_i$, it must
+contain $i,e$ and a point of $B$, since it avoids $U,M_i$.
+In the lateral case this prevents it from touching any $P_l$.
+It cannot contain all indices as well as two points of $D$.
+If it avoids the $C_i$, hitting all three $P_i$ requires $R$.
+
+In the cyclic case, if $H$ touches a $C_i$, it has two points
+outside $U$, at least one an index. For each absent index $l$
+it must contain $j_l,l^+$, impossible whether one or two
+indices are absent.
+
+\newsec{10}{Two freed rows joined by a connector}
+If $H$ instead touches all three cyclic replacements, it needs
+a point of $U$, since otherwise it needs six exterior points.
+Its other three points must supply six incidences, hence must
+be the three indices. But $H$ shares three points with $W$,
+which has two points outside $U$, including $s\notin I$.
+This proves the claim of Section 9.
+
+\heading{Claim}
+Let $U,W$ be $E$ rows of two different live ordinary components
+with three $S$ rows each. If a third live ordinary component
+has a connector $Z$ between $U,W$, it contains a common face
+$R$ of one of their lateral components, unless the two
+components have the same $R$. A cyclic component has no such face.
+
+Suppose otherwise. By Section 9, $Z$ avoids the two sets of
+three exchanges. By Section 8 all six supporting rows are
+distinct. Write $Y,H$ for one exchange at $W$, with $Y$ the
+connector to a supporting row $N$ and $H$ its replacement.
+We have
+\[
+ |Y\cap H|=2,\qquad Y\cap H\subset N,\qquad |Y\cap U|\ge1 .
+\]
+Indeed the two faces on $N$ meet in two points, $Y,H$ avoid
+each other, and $W$ shares two points with $U$. Each pair
+$Y,H$ must meet each pair $C_i,P_i$ by some contact. If not,
+insert these four members and $Z$ for $U,W,M_i,N$.
+
+\heading{One side lateral}
+Use that side as $U$. We may take $Y,H$ with neither containing
+$R$, provided the two sides do not both have the same common
+face. At most one $Y$ contains $R$, as $R$ is not in $W$
+(by privacy of the $P_i$), and two such $H$ would have to be
+lateral with the same common face.
+
+If one of $Y,H$ touches two lateral replacements $P_i,P_l$,
+it is $b+x+j_i+j_l$ for $b\in B$, since it avoids $M_i,M_l$
+and does not contain $R$. Suppose the other touches the third
+$P_k$. It must contain $x,j_k$ and a point of $B$, as otherwise
+it contains $R$ or touches $M_k$. It cannot use $b$, since then
+$Y\cap H=\{b,x\}$ and $N$ contains $b,x$ and one of $j_i,j_l$,
+contrary to privacy. With the opposite point of $B$ it must
+take one of $j_i,j_l$ to meet its partner twice.
+Thus both members have the displayed two-replacement form.
+
+\newsec{11}{Completing the two-row argument}
+Whenever $Y=b+x+j_i+j_l$, its faces in $W,N$ must be
+$b+j_i+j_l$ and $x+j_i+j_l$ respectively. The other two faces
+are excluded by privacy and the face in $W$ must have a point
+of $U$. In particular $W$ has just one point of $R$, since
+$|W\cap U|=2$ and $B+j_i$ would touch $M_i$.
+
+In the last case of Section 10, $H$ uses the other point of $B$,
+$x,j_k$ and one of $j_i,j_l$. To share three points with $H$,
+$N$ must take $j_k$ since the other point of $B$ violates privacy.
+Hence $N$ is forced to be $\{x\}\cup\{j_i:i\in I\}$.
+This case occurs for at most one exchange at $W$. If it occurs,
+no $Y$ contains $R$ since $|W\cap R|=1$, and still at most
+one $H$ contains $R$. Thus we can avoid this case as well.
+
+Now $H$ cannot touch both a $C_i$ and a lateral $P_l$,
+as in Section 9. If $H$ touches $C_i,C_l$, it has the form
+$b+e+i+l$. Its tip outside $N$ lies in every face it shares
+with $C_i,C_l,C_{il}$, since these have no contact with $N$.
+Thus the tip is $b$. Now $Y\cap H$ misses $b$, so $Y$ cannot
+touch $P_k$. If $Y$ touches $P_i,P_l$, its face in $N$ misses
+$b$ as above. Thus $H$ cannot touch $C_k$ since this would
+require $b$ in $Y\cap H$. This exhausts the possibilities.
+
+\heading{Both sides cyclic}
+To touch $P_k$ the connector $Y$ must contain one of the triples
+\[
+                  j_k,k^+,k\qquad\text{or}\qquad j_k,k^+,c_k .
+\]
+The other triples would touch $M_k$ or $C_{k,k^+}$. It cannot
+do so for two indices. Indeed, for $l=k^+$ two such triples sharing
+two points would put $c_l,l,j_l$ in $Y$, touching $M_l$.
+
+So $H$ must account for two indices. We show that $N$ must
+contain at least two elements of $I$. If $H$ touches $C_i,C_l$,
+its tip is $b$ as above, proving this assertion. If it touches
+$C_i,P_l$ for $i\ne l$ but no second $C$, then
+$H=c_l+e+i+j_l$ and $i=l^+$. For the remaining $k$, $k^+=l$.
+The first displayed triple for $k$ misses $H$. The second
+requires $c_k=c_l$ and a fourth point $e,i$ or $j_l$ in $Y$,
+touching $C_l,C_{li}$ or $M_l$.
+
+\newsec{12}{The row of an auxiliary component}
+If $H$ touches $P_i,P_l$ with $l=i^+$, it needs their common
+pair, so $c_i=c_l=c$. It contains $c,l$, one of $i,j_i$ and
+one of $k=l^+,j_l$. The choice $j_l$ touches $M_l$.
+If $H=c+i+l+k$, its tip is $c$, since each triple consisting
+of $c$ and two indices lies in a connector. Thus $N$ contains
+the indices. If $H=c+l+k+j_i$, the first triple in Section 11
+for $P_k$ needs the fourth point $c$ to meet $U$, touching
+$C_{ki}$. The second requires $c_k=c$ and fourth point $l,k$
+or $j_i$, touching $C_{il},C_{ik}$ or $M_i$.
+
+We have shown that each of the three supporting rows $N$ at $W$
+contains two indices of $I$. Their common pair is in $W$,
+which contains at most one index since $s\notin I$. Their
+remaining points are disjoint. This would require four indices,
+finishing Section 10.
+
+\heading{Auxiliary components}
+Consider the pattern of Section 6 in a live auxiliary component.
+Write $U$ for the row of $\alpha$, and $V$ for the row receiving
+the two records. With $A=U\cap V$ a pair, write
+\[
+ U=A+c+d,\quad \alpha=A+c,\quad V=A+t+u,\quad
+ \Omega=V+v,\quad L=\{t,u,v\}.
+\]
+All four replacements $V-a+v$ are private at $V$. Every other
+row contains at most two points of $\Omega$, so $v\notin U$.
+The connectors are $\alpha+t,\alpha+u$.
+
+A set avoiding $V$ can touch its private replacements only by
+containing $v$ and a pair of $V$. In that case the surviving
+choices of the omitted point $a$ are exactly this pair.
+A connector $\alpha+i$ blocks just one replacement,
+the one omitting the other point of $\{t,u\}$. In particular
+both choices $a\in A$ work with either connector.
+
+\newsec{13}{Exchanges at the auxiliary row}
+The row $U$ is of type $E$. Otherwise some private replacement
+avoids one of the connectors since $\alpha$ is unmarked and
+the two added points differ. That replacement avoids $V$,
+so at least one of the four choices at $V$ avoids it and
+the chosen connector. We would get three for two.
+Use one connector and a compatible private replacement at
+$V$ as an exchange for $U$. Call $U$ an \emph{anchor}.
+
+\heading{A second exchange at $U$}
+Let a connector $Z$ of another live component join $U$ to $W$,
+with a private replacement $H$ of $W$ avoiding $Z$.
+We have $W\ne V$ because ordinary components use only $E,S$
+rows and the records of $V$ serve only one complete component.
+The two connectors at $U$ avoid $Z$. At least one avoids $H$,
+since hitting both while avoiding $U$ would require $t,u$ and
+two points of $\alpha$, touching $V$.
+
+If $Z$ blocks no replacement at $V$, we have at least two choices
+left after $H$ and at least one after the connector. Otherwise
+$Z$ contains $A+v$ and $W$ has just $v$ and one point of $A$
+in $\Omega$. Indeed $Z$ has only one point outside $U$,
+and its contact with $W$ uses that point and two points of $U$.
+Any blocking $H$ must retain these two points of $\Omega$
+in $W$ to have three in $\Omega$. So some choice $a\in A$
+survives. In either case four replace three. This excludes
+two anchor demands on $U$ and also an anchor together with
+a three-$S$ demand there.
+
+\heading{Two ends}
+Now let a live ordinary connector $Z$ join the anchor $U$
+to a different anchor or a three-$S$ row $W$ (the $E$ row of
+such a component). Suppose $Z$ contains no $R$ from that
+component. Take an exchange $Y,H$ at $W$ avoiding $Z$,
+where $Y$ joins $W$ to $N$ and $H$ is private at $N$.
+For an ordinary source all three options work by Section 9.
+For an auxiliary source both choices of an omitted point in
+$W\cap N$ work, by the same calculation with $A$ above.
+
+\newsec{14}{Two ends with an anchor}
+The connectors at $U$ avoid $Z,Y$ and at least one avoids $H$.
+No exchange at $U$ can avoid $Z,Y,H$, or five would replace
+four. We deduce
+\[
+ |W\cap L|=1,\quad |N\cap L|\ge 2,\quad v\in H,
+ \qquad v\in N\ \text{if $Z$ blocks no choice at $V$}.
+\]
+If both $Y,H$ block choices at $V$, both have three points of
+$\Omega$ and share three points with $N$, which has at most two
+in $\Omega$. Thus $Y\cap H=N\cap\Omega$, a pair containing $v$.
+
+If $Z$ blocks choices, $W\cap\Omega$ consists of $v$ and a point
+of $A$. Both choices of $a\in A$ must be lost to $Y,H$.
+A single blocker must then contain $L$ and cannot be $Y$
+since $Y$ shares three points with $W$. Two blockers must
+have $N\cap\Omega=\{v,i\}$ with $i\in\{t,u\}$, for a common
+point of $A$ would survive. This gives the assertions.
+
+If $Z$ blocks none, both $Y,H$ must block since one alone still
+leaves two choices, only one of which the selected connector
+can lose. Again $N\cap\Omega=\{v,i\}$. The surviving choice
+$a=i$ forces $H$ to touch $\alpha+i$. Consequently
+$H=v+i+b+c$ for some $b\in A$, since it avoids $V$.
+Now $Y=v+i+q+z$ for $q\in V-\{i,b\}$ and $z$ outside $\Omega$.
+The two faces on $N,W$ force $N$ to contain $v,i,z$ and $W$
+to contain $q,z$ and one of $v,i$.
+
+If $q$ is the other of $t,u$, $W$ cannot contain both since
+$Z$ adds neither to $U$ and $W$ contains two points of $U$
+and that added point. Thus $W$ has $v,q$ and its other
+points are $c,d$. But $N$ also needs $c$ to touch $H$
+without three points in $\Omega$. Since $Y\cap H=\{v,i\}$,
+$z=d$, and $N$ touches $W$ in $v,c,d$. Hence $q\in A$,
+giving the assertions.
+
+\newsec{15}{Assigning rows and common faces}
+If $W$ has an ordinary source, the three rows $N$ meet only
+in a pair in $W$. At most one element of $L$ is there, so
+the bounds of Section 14 require at least four elements of $L$.
+If both sources are auxiliary and $Z$ blocks choices at either
+end, use that end as $U$. Then $v\in W$. At the other end
+the added tip is outside $W$. If $v\in N$, choose to omit
+$v\in W\cap N$. Either way $H$ can miss $v$, impossible.
+If $Z$ blocks neither end, then $v\in N$ and again we can
+omit $v$, choosing the compatible connector at that end.
+
+\heading{Assignments}
+Reserve the $\alpha$ row for each live auxiliary component.
+For the ordinary live components with at least three $S$
+positions, group the lateral ones by common face $R$.
+Set aside groups of size at least two and single components
+with four $S$ positions. Sections 19--20 will pay for them.
+For each remaining component with three $S$ positions, reserve
+its unique $E$ row. These reservations are distinct.
+Indeed by Section 9, two ordinary sources sharing this row
+would have to share $R$. Of the three exchanges in
+the second at most one connector can contain $R$, so two
+private replacements must contain it. Section 13 handles
+the anchors.
+
+In the other live ordinary components, whenever there are
+at least two unreserved $E$ rows, choose a connector between
+two such rows. These components can be assigned distinct rows
+from their chosen pairs by Hall's theorem. For any subcollection
+its connectors avoid one another and touch only the rows of
+their pairs. If these rows were fewer, the packing could grow.
+
+For a component still requiring payment, two reserved $E$ rows imply
+a connector containing the $R$ of a reserved ordinary source,
+by Sections 10--14. Assign this connector to that source.
+A face $R$ cannot be assigned connectors of two different
+live components since those connectors would touch.
+
+\newsec{16}{The case of one reserved row}
+The remaining possibility has exactly two $S$ rows and one
+reserved $E$ row $U$ among its two $E$ rows.
+Call a replacement at either $S$ row active if it avoids
+the connector from that row to $U$. An inactive one must be
+interior and point to the index of $U$. There cannot be two
+inactive choices at opposite rows by Section 7. Their tips
+coincide but their retained exterior pairs are disjoint,
+and neither meets the connector between those two rows.
+
+Thus an active choice exists. Section 13 rules out an anchor.
+Section 9 requires a lateral source for $U$. If either
+connector from $U$ to an $S$ row contains its $R$, assign
+the connector to this source as in Section 15.
+
+Otherwise every active replacement contains $R$, hence two
+points of $U$. An active interior one must then add the point
+of $U$ outside its face in the present component. But this
+cannot handle the opposite $S$ row. Any other interior choice
+at that row also adds a point of $U$, whether active or not,
+and a lateral one would force the interior tip to be the
+opposite index. Similarly an inactive interior choice cannot
+face a lateral one. Both $S$ rows are therefore lateral with
+the same tip. Each has a unique replacement. Their common
+face must be $R$, and their central pair must be $B=R\cap U$.
+Call this component a \emph{companion} of the source.
+There is at most one companion per source, since it uses
+the other face of $U$ containing $B$.
+
+\heading{Disjointness needed for payment}
+A companion cannot share an $S$ row with a lateral component
+with at least three $S$ rows since in the lateral argument of
+Section 8 one choice on one side suffices if there are two
+on the other. Nor can two companions share an $S$ row.
+To see this, write the shared row as $W$, its replacement
+as $W-a+x$, and the two central pairs as $B,B'$ in $W-a$.
+For their other $S$ rows indexed by $h,l$ we may assume
+$j_h=j'_l$, since otherwise the same exchange works.
+
+\newsec{17}{Choosing the omissions}
+In the first companion let $U$ be the reserved row. Write $w,w'$
+for its indices in the companion and its source respectively.
+Choose any $S$ index $i$ of that source. Insert
+\[
+ B+a+w,\quad B+w'+i,\quad B'+a+l,\quad
+ B+j_i+x,\quad B'+j'_l+x .
+\]
+Remove $W,U$ and the rows indexed by $i,l$. The removed rows
+are distinct since only $W$ can contain $B\cup B'$. In particular
+the row of $i$ differs from that of $W$ by Section 16.
+The three connectors avoid one another. The replacements avoid
+each other since $j_i\ne j_h=j'_l$ (the rows of $i,h$ are
+distinct and carry $B$). Each avoids all three connectors.
+For the cross contacts, $B'-B$ is the complementary point
+of $W$ in the first companion, and $j'_l=j_h$ occurs in
+neither of the first two connectors. The point $x$ is in
+none. This gives five for four.
+
+\heading{Coloring}
+Color the graph outside its complete components properly in
+three colors by Brooks's theorem (paths and cycles also suffice
+in maximum degree two). Omit each variable in its color,
+subject to the release rule for $S$ marks. At each live
+auxiliary component retain its reserved position throughout
+and omit the other three in rotation. Do the same at ordinary
+components assigned by Hall. At a live cyclic component retain
+the reserved $E$ position and omit the three $S$ positions in
+rotation. At a companion release one of its two marks and
+always omit the variable of the other $S$ position.
+The released row therefore retains its position in that
+component in every cover.
+
+Release all the $S$ marks of the lateral components set aside
+in Section 15. Also release all three marks of a lateral source
+serving an assigned connector or a companion.
+At each common face $R$, in every color omitting any of
+these marks (including a companion release), purchase $R$
+once for all their private replacements.
+
+\newsec{18}{Balancing the covers}
+In each live lateral component with at least three $S$ rows, omit
+a different $S$ position in each color. At a released row avoid
+the color of its mark. Each position forbids at most one color,
+so the assignment exists by Hall unless all positions forbid
+the same color. Then make no omission there in that color,
+and use two different positions in the others.
+These rules protect a released row from being omitted in full
+even if it occurs elsewhere. Section 8 and Section 16 give
+disjointness of the releases.
+
+For a component paid by an assigned connector, choose one
+color purchasing its $R$. In that color omit both endpoints
+of the connector. In the other two colors omit one each of
+the remaining positions. This gives four omissions.
+
+\heading{The matched pairs of Section 6}
+For two colors buy the common face of their chosen connectors.
+In each component of the pair omit two positions in both
+colors. For an ordinary component take the two endpoints.
+For an auxiliary one take $\alpha,\beta$. This works because
+one of the two $\alpha$ records is paid for by the common face.
+At most two records then demand retention in either color.
+In the remaining color omit just one of the other two positions
+per component. Every other graph edge still has at least one
+endpoint retained, color by color. In particular any other
+record constraints are respected, since duplicated edges are
+excluded in a complete component.
+
+We may choose the remaining color of each pair so that no
+$E$ row is omitted in full twice. Only a row all four of whose
+faces occur in double omissions can risk this. For each such
+row select two distinct incident matched pairs, using each pair
+at most twice. This is feasible by integral flow. For any set
+of rows at risk the sum over pairs of the smaller of two and
+the number of distinct incident rows in that set is at least
+half the number of incidences, hence at least twice the number
+of rows. Indeed each pair contributes at most four incidences
+and at most two per row. These are precisely the cut inequalities
+with demand two, incidence capacity one and pair capacity two.
+
+\newsec{19}{The count}
+Join the two chosen pairs for each row at risk. The resulting
+loopless graph on pairs has maximum degree two, so we can
+choose different remaining colors across each such edge.
+No row at risk can then be omitted in full twice.
+
+At a row with three or four marks forbid for each recorded
+mark every color omitting its recorded variable, disregarding
+a paid contact. At three marks the records take no graph edge,
+so their variables are outside the complete components
+and each forbids at most one color. Of nine incidences at least
+six remain, so at least two colors allow a pair of marks.
+Omit a pair in each of two such colors. At four marks the
+record pairings and Section 18 ensure that at most two marks
+are forbidden in any one color, including the case of at most
+two records. Omit a pair in each color. Each time buy the
+common face of the two replacements. Thus each of these rows
+saves three across the covers, counting the free variable
+at three marks. At two marks the three variables save three
+and the group edge prevents losing the row.
+
+All contacts are now covered, except possibly entire $E$ rows.
+Restore one face for each such omission, at most once per
+row. Each $E$ row starts with four potential savings, each
+$S$ row with three, counting one per unmarked variable. A
+reserved or Hall-assigned row never needs restoration, so
+its fourth saving pays the one-unit loss at its component.
+Matched pairs make ten omissions and two purchases for eight
+variables. Components paid by a connector lose
+nothing either.
+
+For a lateral source with a reservation, releasing three marks
+pays for up to three purchases of $R$. If one omission is lost
+to a common forbidden color, only one purchase is needed for
+those marks. A companion releases a fourth mark. Thus at least
+one further unit is available for that component, even if the
+fourth mark requires a second color in the exceptional case.
+A single four-$S$ component similarly pays for itself with
+its four releases.
+
+\newsec{20}{The decomposition consequence}
+A set-aside group of $g\ge2$ components releases at least
+$3g$ marks and buys $R$ in at most three colors. It pays the
+$g$ ordinary losses and at most $g$ additional losses from
+common forbidden colors if $g\ge3$. When $g=2$, two additional
+losses entail at most two colors of purchase. This completes
+the count. Together the three covers save at least $3m$ faces
+from $12m$. One costs at most $3m$, proving Theorem 1.
+
+\heading{Corollary}
+For a simple triple system $G$ on $n$ points take $\F$ to be
+the four-sets all of whose faces belong to $G$. Suppose each
+component under touching satisfies the test of Theorem 1,
+with its own packing. Then the edges of $G$ admit a partition
+into single edges and complete triple systems on four points
+with at most $\ex_3(n,K_4^{(3)})$ parts.
+
+Indeed the packings and covers add across components. Removing
+a cover leaves a tetrahedron-free system. Thus
+\[
+ |G|-3\nu\le |G|-\tau\le \ex_3(n,K_4^{(3)}).
+\]
+Using each packed tetrahedron as one part attains the left side.
+This is the stated case of Erdős and Sauer's problem~\cite{er}.
+
+\heading{Higher ranks}
+The link reduction of~\cite{link} also permits the test on
+the actual rank-four families it produces. In a family of
+$k$-sets, $k>4$, remove a point from the members through it.
+For this link use a maximum packing of size $q$ and a cover of
+size at most $(k-2)q$. Lift the cover by adjoining the point
+and buy also the $q$ projected members themselves as faces.
+Delete all members already covered. The residual packing
+number is at most the original one minus $q$, since the $q$
+lifted members can be added to any residual packing.
+Iterating gives the factor $k-1$ whenever the rank-four leaves
+pass the test, with no inheritance assumption on maximum
+packings. The same partition argument applies with $k=r+1$.
+
+\newsec{21}{Examples and provenance}
+The test can hold on arbitrarily large connected families with
+no maximum packing having all face multiplicities at most three. Fix two points
+$B$, take a connected $4$-regular bipartite graph on other
+points, and use $B$ together with the endpoints of each edge.
+The two sides have equal size, and Hall's theorem gives a
+perfect matching. At any maximum packing every unused edge
+touches two rows, so there are no marks. Each row has two
+faces of multiplicity four. These families occur exactly
+as tetrahedra of their triple shadows, since a
+four-set missing a point of $B$ contains a triple disjoint
+from $B$.
+
+For an example with no bound outside the packing, fix a pair
+$B$ and another point $z$. Take the rows $B+i+j_i$ with
+disjoint new pairs, and the sets $B+i+z$. At most one of
+the latter can enter a packing, and then its own row must
+leave. The given packing passes the test and $B+z$ has
+arbitrarily large multiplicity.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+for research, proof development, testing, coding and writing.
+The three-cover method and the starting multiplicity-three
+theorem are due to~\cite{dc}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dc} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{yu} Y. Yu. \href{https://aixiv.online/abs/2612.01308}{Erdős Problem 719: A decomposition bound for bounded clique multiplicity}, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
