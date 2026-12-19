@@ -1,0 +1,97 @@
+import AnclBridge
+
+set_option autoImplicit false
+open Finset Sauer Sauer.Anchors Sauer.Exchanges Sauer.Exchanges.Triples Sauer.Products Sauer.FourUse
+variable {α β ι : Type*} [DecidableEq α] {M F X Y J X' : Family α}
+variable {U T S S' N W R : Finset α} {w : Loom α} {p q : Slot α}
+variable {Q : Finset (Slot α)} {s : Panel α} {O : Fin 3 → Finset (Slot α)}
+variable {buy : Fin 3 → Family α}
+
+/- C1. An ordinary edge in a minimizing full component has only two contacts. -/
+example (a : Bounds M F) (b : Sound M F w) (g : Full M F w Q) (z : Best M F w)
+    (i : p ∈ Q) (j : q ∈ Q) (e : Normal M F w T p q) :
+    (contacts M T).card ≤ 2 :=
+  ordinary_exact a b g z i j e
+
+/- C2. Both records of the repeated sender obey the same restriction. -/
+example (a : Bounds M F) (b : Sound M F w) (g : Full M F w Q)
+    (z : Best M F w) (i : p ∈ Q) (v : Repeated M F w U p)
+    (t : T ∈ page M F w.s U) (x : send w.s T = p) :
+    (contacts M T).card ≤ 2 :=
+  auxiliary_exact a b g z i v t x
+
+/- C3. Proper three-colour balancing of weighted rows with two representatives. -/
+example (P : Finset ι) (V : Finset β) (wt : ι → β → ℕ)
+    (rows : ∀ i ∈ P, (∑ j ∈ V, wt i j) = 4)
+    (cols : ∀ j ∈ V, (∑ i ∈ P, wt i j) ≤ 4)
+    (small : ∀ i ∈ P, ∀ j ∈ V, wt i j ≤ 2) :
+    ∃ c : β → Fin 3, ∀ i ∈ P, ∃ a ∈ V, ∃ b ∈ V,
+      0 < wt i a ∧ 0 < wt i b ∧ c a ≠ c b :=
+  balance_pairs P V wt rows cols small
+
+/- C4. Two independent reservations on different classes have different targets. -/
+example (x : Held M F U S N X) (y : Held M F W S' R X')
+    (m : MaximalSize F M) (sz : Uniform 4 F) (z : Apart X X')
+    (l : S.Nonempty → S' ≠ S) (k : N.Nonempty → R ≠ N) : U ≠ W :=
+  Held.distinct x y m sz z l k
+
+/- C5. Companions cannot claim the same available extra payment. -/
+example (x : MayRelease M F W U S X X') (j : MayRelease M F T U S J Y)
+    (sz : Uniform 4 F) (z : Apart X' Y) (g : Apart X Y) : False :=
+  MayRelease.unique x j sz z g
+
+/- C6. At three marks two colours remain available. -/
+example (r : Register M F s O buy) (g : Selects M F s) (m : MaximalSize F M)
+    (sz : Uniform 4 F) (b : Bounded F M) (i : U ∈ M) (h : (marks M F U).card = 3) :
+    2 ≤ (ready (marks M F U) (veto M F s O buy U)).card :=
+  Register.three r g m sz b i h
+
+/- C7. At four marks all colours remain available. -/
+example (r : Register M F s O buy) (i : U ∈ M) (h : (marks M F U).card = 4) :
+    ready (marks M F U) (veto M F s O buy U) = univ :=
+  Register.four r i h
+
+/- C8. The sum of the three cover sizes. -/
+example (a : Bounds M F)
+    (h : ∀ w, Sound M F w → Best M F w → ∀ Q, Full M F w Q → Repeats M F w Q) :
+    ∃ C : Fin 3 → Family α, (∀ c, Uniform 3 (C c) ∧ Covers F (C c)) ∧
+      (∑ c, (C c).card) ≤ 9 * M.card :=
+  three_of_repeats a h
+
+/- C9. The decomposition implication. -/
+example (n : ℕ) (H : Family (Fin n)) (k : ByParts (simplices H 3)) (h : H.IsUniform 3)
+    (r : ∀ M F : Family (Fin n), Bounds M F →
+      ∀ w, Sound M F w → Best M F w →
+      ∀ Q, Full M F w Q → Repeats M F w Q) :
+    ∃ D : Family (Fin n), H.IsCompleteHypergraphDecomposition 3 D ∧
+      D.card ≤ Hypergraph.cliqueExtremalNumber n 3 4 :=
+  ByParts.from_repeats n H k h r
+
+/- C10. A minimum component needs a repeated sender. -/
+example (a : Bounds M F) (b : Sound M F w) (g : Full M F w Q) (z : Best M F w)
+    (i : p ∈ Q) (j : q ∈ Q) (e : Trail w U T S p q) :
+    Repeated M F w U p ∨ Repeated M F w U q :=
+  g.pattern z b a i j e
+
+/- C11. The mixed test, using actual triples and multiplicities. -/
+example (s : ∀ U ∈ F, U.card = 4) (m : Largest F M)
+    (b : ∀ U ∈ M, ∀ T : Finset α, T.card = 3 → T ⊆ U →
+      (F.filter fun V => T ⊆ V).card ≤ if (markedFaces F M U).card ≤ 1 then 4 else 3) :
+    ∃ C : Family α, (∀ T ∈ C, T.card = 3) ∧
+      (∀ U ∈ F, ∃ T ∈ C, T ⊆ U) ∧ C.card ≤ 3 * M.card :=
+  four_incidence_literal s m b
+
+/- C12. The path component application. -/
+example (n : ℕ) (H : Family (Fin n)) (p : ComponentTest (simplices H 3)) (h : H.IsUniform 3) :
+    ∃ D : Family (Fin n), H.IsCompleteHypergraphDecomposition 3 D ∧
+      D.card ≤ Hypergraph.cliqueExtremalNumber n 3 4 :=
+  erdos_719_component_test n H p h
+
+/- C13. The higher rank consequence under the link condition. -/
+example :
+    ∀ r : ℕ, 2 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+      LinkTree r (simplices H r) →
+      H.IsUniform r → ∃ D : Finset (Finset (Fin n)),
+        H.IsCompleteHypergraphDecomposition r D ∧
+          D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) :=
+  erdos_719_restricted

@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Public checks](https://github.com/Javilop/erdos-719-four-incidences/actions/workflows/verify.yml) · [Erdős Problem 719](https://www.erdosproblems.com/719)
+[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4](LEAN.md) · [Public checks](https://github.com/Javilop/erdos-719-four-incidences/actions/workflows/verify.yml) · [Erdős Problem 719](https://www.erdosproblems.com/719)
 
 ## Result
 
@@ -18,7 +18,7 @@ For a triple system, apply this test to the family of tetrahedra, separately in 
 
 ## Proof
 
-The article contains a mathematical proof. It starts with the three-color method of [Davis and contributors](https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md). The fourth occurrence allows complete components on four variables to persist. The proof uses their connectors either to pay for omissions in two components at once or to force exchanges in a maximum packing. Sections 10–11 describe the exceptional local row in the lateral case.
+The [Lean 4 supplement](LEAN.md) proves the mixed incidence theorem, the bound on three covers and the decomposition consequences with the component or link hypotheses. The [audit](formal/Audit.lean) checks the general argument separately from the tests of local configurations. It starts with the three-color method of [Davis and contributors](https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md). The fourth occurrence allows complete components on four variables to persist. The proof uses their connectors either to pay for omissions in two components at once or to force exchanges in a maximum packing. Sections 10–11 describe the exceptional local row in the lateral case.
 
 ## Reproduce the supplementary tests
 
